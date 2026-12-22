@@ -1,0 +1,29 @@
+{
+  "selected_model": "logistic_regression",
+  "selection_metric": "average_precision",
+  "decision_threshold": 0.5,
+  "random_state": 42,
+  "test_size": 0.25,
+  "train_rows": 5282,
+  "test_rows": 1761,
+  "test_churn_prevalence": 0.26519023282226006,
+  "holdout": {
+    "accuracy": 0.7501419647927314,
+    "precision_churn_yes": 0.5188284518828452,
+    "recall_churn_yes": 0.7965738758029979,
+    "f1_churn_yes": 0.6283783783783784,
+    "average_precision": 0.6358975359265564,
+    "roc_auc": 0.8461024196671179,
+    "brier_score": 0.16555680160100242
+  },
+  "confusion_matrix_labels_no_yes": [
+    [
+      949,
+      345
+    ],
+    [
+      95,
+      372
+    ]
+  ]
+}
