@@ -103,7 +103,7 @@ def train_and_evaluate(
     if min_class_count < 3:
         raise ValueError("São necessárias ao menos três observações em cada classe para validação.")
 
-    X_train, X_test, y_train, y_test, ids_train, ids_test = train_test_split(
+    X_train, X_test, y_train, y_test, _, ids_test = train_test_split(
         X,
         y,
         customer_ids,
