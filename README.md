@@ -1,6 +1,6 @@
 # Previsão de Churn de Clientes — Telco Customer Churn
 
-Projeto de análise de dados e classificação supervisionada para estimar a probabilidade de cancelamento (churn) de clientes a partir do conjunto educacional **Telco Customer Churn**, disponibilizado no Kaggle. O desenvolvimento é feito em Python, Pandas e Scikit-learn, com preparação de variáveis, comparação de modelos, validação estratificada e avaliação orientada à classe positiva.
+Projeto de análise de dados e classificação supervisionada para estimar a probabilidade de cancelamento (churn) a partir do conjunto educacional **Telco Customer Churn**. O CSV é obtido de uma cópia pública versionada no Hugging Face, com licença declarada CC BY 4.0 e atribuição registrada. O desenvolvimento é feito em Python, Pandas e Scikit-learn, com preparação de variáveis, comparação de modelos, validação estratificada e avaliação orientada à classe positiva.
 
 > **Escopo e integridade dos resultados:** o repositório contém código reproduzível, testes, documentação e pipeline de treinamento. O CSV original do Kaggle não é redistribuído aqui. Nenhuma métrica de desempenho é anunciada antes da execução sobre o arquivo de dados original. O relatório, o modelo serializado e as predições serão gerados localmente em reports/ e models/.
 
@@ -10,7 +10,7 @@ Construir um classificador que atribua a cada registro uma probabilidade estimad
 
 ## Fonte e escopo dos dados
 
-**Fonte principal:** [Telco Customer Churn — Kaggle (BlastChar)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+**Fonte para execução automatizada:** [labatt28/telco-customer-churn-raw — Hugging Face](https://huggingface.co/datasets/labatt28/telco-customer-churn-raw), revisão `8e0cfde`, com licença CC BY 4.0 informada no cartão do dataset. A fonte histórica do conjunto de referência é [Telco Customer Churn — Kaggle (BlastChar)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
 
 O arquivo de referência é WA_Fn-UseC_-Telco-Customer-Churn.csv. A página do Kaggle descreve 7.043 linhas e 21 colunas. Cada linha representa um cliente do conjunto de dados; Churn indica se o cliente saiu no período documentado. As variáveis cobrem perfil demográfico, serviços contratados, tempo de relacionamento, contrato, forma de pagamento e valores cobrados.
 
@@ -96,11 +96,9 @@ ruff check src scripts tests
 PYTHONPATH=src pytest -q
 ~~~
 
-### Acesso ao Kaggle
+### Download e licença
 
-O download requer uma conta Kaggle e credenciais autorizadas para a API. Configure o token conforme a documentação oficial do Kaggle CLI, preferencialmente por variáveis de ambiente ou arquivo de configuração privado fora do repositório. Nunca adicione kaggle.json, username, API key ou token ao Git.
-
-O script executa o download do dataset blastchar/telco-customer-churn e extrai o CSV para data/raw/. Também é possível baixar manualmente o arquivo indicado na fonte e colocá-lo nessa pasta.
+O script baixa o CSV por HTTPS da revisão fixada no Hugging Face, sem exigir token ou credenciais. A procedência, a revisão, a licença declarada, a data de coleta e o hash SHA-256 ficam registrados em `data/raw/manifesto_telco.json`. O arquivo bruto permanece local e não é versionado; os relatórios e resultados gerados pelo modelo são publicados pelo workflow automatizado. Consulte `data/attribution.md` para atribuição e procedência.
 
 ## Artefatos gerados localmente
 
