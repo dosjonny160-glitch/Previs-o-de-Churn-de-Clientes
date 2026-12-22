@@ -1,0 +1,31 @@
+# Python e ambientes
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+
+# Credenciais Kaggle e segredos
+kaggle.json
+.kaggle/
+.env
+.env.*
+
+# Dados e artefatos locais
+data/raw/*
+!data/raw/README.md
+reports/*
+!reports/README.md
+models/*
+!models/README.md
+
+# IDE e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
