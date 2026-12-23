@@ -26,6 +26,9 @@ A base é um conjunto de referência para aprendizado e demonstração. Não rep
 
 ## Método analítico
 
+As escolhas do fluxo seguem o problema de negócio e as limitações da base: o identificador do cliente não é uma variável explicativa; o conjunto de teste fica isolado até a avaliação final; e a comparação prioriza average precision porque o interesse está em identificar a classe minoritária sem depender de um único limiar. O pipeline mantém imputação, codificação e classificação no mesmo objeto para que cada etapa seja ajustada apenas com os dados de treino.
+
+
 1. **Ingestão e auditoria:** validação das colunas esperadas, identificadores duplicados, classes do alvo e campos ausentes.
 2. **Tratamento:** conversão numérica de TotalCharges; os valores ausentes só são imputados como zero quando a auditoria confirma tenure = 0 em todas essas linhas. As demais variáveis são imputadas dentro dos pipelines do Scikit-learn.
 3. **Prevenção de vazamento:** customerID é excluído das variáveis preditoras. Pré-processamento e modelo ficam dentro de um único Pipeline com ColumnTransformer, ajustado exclusivamente no conjunto de treinamento em cada fold.
