@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   dados-e-modelo:
     runs-on: ubuntu-latest
@@ -45,4 +49,5 @@ jobs:
             exit 0
           fi
           git commit -m "data: publish licensed Telco analysis and model artifacts"
+          git pull --rebase -X theirs origin main
           git push origin main
