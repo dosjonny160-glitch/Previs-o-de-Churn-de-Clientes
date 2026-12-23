@@ -2,7 +2,7 @@
 
 Projeto de análise de dados e classificação supervisionada para estimar a probabilidade de cancelamento (churn) a partir do conjunto educacional **Telco Customer Churn**. O CSV é obtido de uma cópia pública versionada no Hugging Face, com licença declarada CC BY 4.0 e atribuição registrada. O desenvolvimento é feito em Python, Pandas e Scikit-learn, com preparação de variáveis, comparação de modelos, validação estratificada e avaliação orientada à classe positiva.
 
-> **Escopo e integridade dos resultados:** o repositório contém código reproduzível, testes, documentação e pipeline de treinamento. O CSV original do Kaggle não é redistribuído aqui. Nenhuma métrica de desempenho é anunciada antes da execução sobre o arquivo de dados original. O relatório, o modelo serializado e as predições serão gerados localmente em reports/ e models/.
+> **Escopo e integridade dos resultados:** o repositório contém código reproduzível, testes, documentação, modelo serializado e relatórios gerados pela execução automatizada. O CSV bruto permanece fora do Git. As métricas abaixo foram calculadas sobre o conjunto de teste reservado, separado antes da seleção do modelo; não são resultados de produção nem estimativas de desempenho em uma operadora real.
 
 ## Objetivo analítico
 
@@ -100,7 +100,25 @@ PYTHONPATH=src pytest -q
 
 O script baixa o CSV por HTTPS da revisão fixada no Hugging Face, sem exigir token ou credenciais. A procedência, a revisão, a licença declarada, a data de coleta e o hash SHA-256 ficam registrados em `data/raw/manifesto_telco.json`. O arquivo bruto permanece local e não é versionado; os relatórios e resultados gerados pelo modelo são publicados pelo workflow automatizado. Consulte `data/attribution.md` para atribuição e procedência.
 
-## Artefatos gerados localmente
+## Resultados publicados — avaliação em holdout
+
+A execução publicada selecionou regressão logística com base em average precision na validação cruzada do conjunto de treino. O conjunto de teste reservado contém 1.761 registros e prevalência de churn de 26,52%. Com limiar de decisão 0,50, os resultados foram:
+
+| Métrica | Resultado |
+|---|---:|
+| Accuracy | 75,01% |
+| Precision — churn Yes | 51,88% |
+| Recall — churn Yes | 79,66% |
+| F1 — churn Yes | 62,84% |
+| Average precision | 63,59% |
+| ROC-AUC | 84,61% |
+| Brier score | 0,1656 |
+
+A matriz de confusão (linhas = classe real No/Yes; colunas = classe prevista No/Yes) é `[[949, 345], [95, 372]]`. O recall relativamente alto vem acompanhado de falsos positivos; portanto, o limiar de 0,50 não deve ser tratado como decisão operacional ótima. A escolha do limiar exigiria custos de contato e retenção que não existem nesta base.
+
+Arquivos de evidência: [métricas](reports/metrics.json) · [relatório por classe](reports/classification_report.json) · [validação cruzada](reports/cross_validation.csv) · [predições do holdout](reports/holdout_predictions.csv) · [importância das variáveis](reports/feature_importance.csv) · [qualidade dos dados](reports/data_quality.json).
+
+## Artefatos publicados
 
 | Caminho | Conteúdo |
 |---|---|
@@ -112,7 +130,7 @@ O script baixa o CSV por HTTPS da revisão fixada no Hugging Face, sem exigir to
 | reports/precision_recall_curve.csv | Pontos da curva precisão-revocação no holdout. |
 | models/churn_model.joblib | Pipeline completo ajustado, incluindo pré-processamento. |
 
-Esses artefatos não são enviados por padrão, pois dependem da execução real sobre a base e não devem ser confundidos com resultados previamente validados.
+Os relatórios e o modelo listados acima estão versionados no repositório como resultado da execução automatizada. O CSV bruto permanece local, conforme a política de dados do projeto.
 
 ## Limitações e uso responsável
 
