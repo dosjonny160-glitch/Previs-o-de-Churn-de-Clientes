@@ -61,3 +61,24 @@ def test_invalid_target_label_is_rejected():
     data.loc[0, "Churn"] = "Unknown"
     with pytest.raises(ValueError, match="Valores inesperados"):
         prepare_dataset(data)
+
+
+def test_invalid_nonblank_totalcharges_is_rejected_even_when_tenure_is_zero():
+    data = sample_data()
+    data.loc[0, "TotalCharges"] = "valor inválido"
+    with pytest.raises(ValueError, match="não numéricos"):
+        prepare_dataset(data)
+
+
+def test_blank_customer_id_is_rejected():
+    data = sample_data()
+    data.loc[0, "customerID"] = "   "
+    with pytest.raises(ValueError, match="vazios"):
+        prepare_dataset(data)
+
+
+def test_senior_citizen_only_accepts_documented_binary_codes():
+    data = sample_data()
+    data.loc[0, "SeniorCitizen"] = 2
+    with pytest.raises(ValueError, match="códigos 0 e 1"):
+        prepare_dataset(data)
