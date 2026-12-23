@@ -60,8 +60,14 @@ def prepare_dataset(
         raise ValueError(f"Colunas obrigatórias ausentes: {missing_columns}")
 
     df = raw[REQUIRED_COLUMNS].copy()
-    if df[ID_COLUMN].isna().any() or df[ID_COLUMN].duplicated().any():
-        raise ValueError("customerID contém valores ausentes ou duplicados.")
+    customer_ids = df[ID_COLUMN].astype("string").str.strip()
+    if (
+        customer_ids.isna().any()
+        or customer_ids.eq("").any()
+        or customer_ids.duplicated().any()
+    ):
+        raise ValueError("customerID contém valores vazios, ausentes ou duplicados após normalização.")
+    df[ID_COLUMN] = customer_ids
 
     target_text = df[TARGET].astype("string").str.strip().str.lower()
     y = target_text.map({"no": 0, "yes": 1})
@@ -75,9 +81,18 @@ def prepare_dataset(
             raise ValueError(f"A coluna numérica {col} contém valores ausentes ou inválidos.")
 
     total_text = df["TotalCharges"].astype("string").str.strip()
-    total_text = total_text.replace(r"^\s*$", pd.NA, regex=True)
+    blank_total = total_text.isna() | total_text.eq("")
     total_numeric = pd.to_numeric(total_text, errors="coerce")
-    missing_total = total_numeric.isna()
+    invalid_total = total_numeric.isna() & ~blank_total
+    if invalid_total.any():
+        examples = total_text.loc[invalid_total].head(5).tolist()
+        raise ValueError(
+            f"TotalCharges contém valores não numéricos que não são campos em branco: {examples}"
+        )
+    non_finite = total_numeric.isin([float("inf"), float("-inf")])
+    if non_finite.any():
+        raise ValueError("TotalCharges contém valores infinitos.")
+    missing_total = blank_total
     if missing_total.any():
         tenure_missing_total = df.loc[missing_total, "tenure"]
         if not tenure_missing_total.eq(0).all():
@@ -88,6 +103,10 @@ def prepare_dataset(
         total_numeric.loc[missing_total] = 0.0
     df["TotalCharges"] = total_numeric
 
+    if not df["SeniorCitizen"].isin([0, 1]).all():
+        raise ValueError("SeniorCitizen deve conter somente os códigos 0 e 1.")
+    if not df["tenure"].mod(1).eq(0).all():
+        raise ValueError("tenure deve ser informado em meses inteiros.")
     if (df[NUMERIC_FEATURES] < 0).any().any():
         raise ValueError("Variáveis numéricas de duração/cobrança não podem ser negativas.")
 
